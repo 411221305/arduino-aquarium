@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>arduino水族箱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">ARDUINO AQUARIUM</p>
+      <h1>arduino水族箱</h1>
+      <p id="connection" role="status">連線中</p>
+    </header>
+    <section>
+      <h2>模擬餵食</h2>
+      <p>已觸發 <strong id="count">—</strong> 次</p>
+      <button id="feed" disabled>模擬餵食</button>
+      <p id="cooldown" class="hint">此版本只在螢幕播放動畫。</p>
+    </section>
+    <section>
+      <h2>螢幕色彩</h2>
+      <p class="hint">選擇魚圖顏色，觀察螢幕變化。</p>
+      <div class="colors">
+        <button data-palette="0" disabled><i class="blue"></i>藍色</button>
+        <button data-palette="1" disabled><i class="green"></i>綠色</button>
+        <button data-palette="2" disabled><i class="purple"></i>紫色</button>
+        <button data-palette="3" disabled><i class="yellow"></i>黃色</button>
+      </div>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <script src="libs/socket.io.min.js"></script>
+  <script src="libs/arduino.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

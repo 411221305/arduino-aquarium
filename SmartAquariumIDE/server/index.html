@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081923">
+  <title>arduino水族箱｜控制台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5C9 7 5 11 5 15.3a7 7 0 0 0 14 0C19 11 15 7 12 2.5Z"/><path d="M8.5 15.5a3.5 3.5 0 0 0 3.5 3.5"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v10a4.5 4.5 0 0 1-9 0v-2l3 2M12 17l3-3"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-5 7-7 12-5l5-3v16l-5-3c-5 2-9 0-12-5Z"/><circle cx="8" cy="11" r="1"/></symbol>
+    <symbol id="i-tank" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 11c3-3 6 3 9 0s6 3 9 0M7 16h.01M16 15h.01"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 8 9-4 9 4v10l-9 4-9-4V8Zm0 0 9 4 9-4M12 12v10M7.5 6l9 4"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M3 13h18a9 9 0 0 1-18 0ZM7 21h10M8 9h.01M12 5h.01M16 9h.01M19 5h.01"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c3-4 5 4 9 0s6 4 11 0M2 15c3-4 5 4 9 0s6 4 11 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-crest" viewBox="0 0 24 24"><path d="M2 15q5-12 10 0t10 0M12 4v6m-3-3 3 3 3-3"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M2 5v14h4l4-5v-4L6 5zm20 0v14h-4l-4-5v-4l4-5z"/></symbol>
+    <symbol id="i-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 12 5-6M5 15l3-1m8-1 3 1"/></symbol>
+    <symbol id="i-taps" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="18" r="3"/></symbol>
+    <symbol id="i-meter" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="3"/><path d="M5 9h14M5 14h14"/></symbol>
+  </svg>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-drop"/></svg></span><span>ARDUINO AQUARIUM</span></div>
+      <p id="connection" class="connection" role="status" data-online="false"><span class="signal-dot"></span><span id="connection-text">連線中</span></p>
+    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <svg class="hero-art" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="water-art" x2="0" y2="1"><stop stop-color="#147d87"/><stop offset=".55" stop-color="#0d586d"/><stop offset="1" stop-color="#12364f"/></linearGradient>
+          <linearGradient id="fish-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a0f1dc"/><stop offset=".4" stop-color="#42cbbd"/><stop offset="1" stop-color="#14859c"/></linearGradient>
+          <linearGradient id="fish-fin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd598"/><stop offset="1" stop-color="#f18566"/></linearGradient>
+          <radialGradient id="art-glow"><stop stop-color="#5de2ce" stop-opacity=".38"/><stop offset="1" stop-color="#5de2ce" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path fill="url(#water-art)" d="M0 0h420v220H0z"/>
+        <ellipse cx="247" cy="77" rx="170" ry="117" fill="url(#art-glow)"/>
+        <g fill="#b6ffec" opacity=".09">
+          <path d="m99 0 36 0 64 157-27 12z"/><path d="m215 0 22 0 54 132-18 8z"/><path d="m320 0 39 0 43 141-28 10z"/>
+        </g>
+        <g fill="none" stroke="#8ce5d3" stroke-opacity=".23" stroke-width="1.4">
+          <path d="M-5 19c37 11 64-9 100 0s63 5 89-1 62 10 94 0 70 4 145-4"/>
+          <path d="M-8 29c35 8 62-7 93-1s55 6 84 1 65 6 95 0 75 6 157-2"/>
+        </g>
+        <path d="M0 200q49-17 91-5t87 2 85-9 86 7 71-8v33H0z" fill="#10374b" opacity=".7"/>
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#2caa9a" stroke-width="4" opacity=".8">
+            <path d="M390 220q-20-27-14-57m14 57q8-35 23-50m-23 50q-3-47 5-69"/>
+            <path d="M25 220q-13-24-9-44m9 44q4-31 19-48"/>
+          </g>
+          <g stroke="#f18c76" stroke-width="3.5">
+            <path d="M347 220q-4-17-15-29m15 29q5-18 19-29m-19 21q-2-24 4-40m-15 24-10-6m29 0 10-10m-15 3-8-10"/>
+          </g>
+        </g>
+        <g transform="translate(94 61)">
+          <path d="M93 51C78 38 68 32 48 24l12 27-14 29c22-7 34-14 48-25Z" fill="url(#fish-fin)" stroke="#e69b77" stroke-width="2"/>
+          <path d="M104 34q14-23 42-24l-9 22M108 72q12 20 36 23l-9-23" fill="url(#fish-fin)" stroke="#e6a17e" stroke-width="1.7"/>
+          <path d="M78 52q20-35 66-37 38 0 59 34-17 33-58 36-42 0-67-33Z" fill="url(#fish-body)" stroke="#88e2d1" stroke-width="2"/>
+          <path d="M89 60q41 18 95-1-16 24-42 24-35 0-53-23Z" fill="#d2eac1" opacity=".64"/>
+          <path d="M135 42q-14 11-19 24 21-2 32-18Z" fill="#f8aa7d" stroke="#e58d71" stroke-width="1.4"/>
+          <path d="M165 29q-11 21 0 44" fill="none" stroke="#168998" stroke-width="2" opacity=".8"/>
+          <g fill="none" stroke="#a0ead5" stroke-width="1.4" opacity=".65">
+            <path d="M98 44q5 5 10 0m0 9q5 5 10 0m-2-16q5 5 10 0m-1 10q5 5 10 0m3-14q5 5 10 0m-2 10q5 5 10 0"/>
+          </g>
+          <circle cx="181" cy="42" r="6.2" fill="#103e50"/><circle cx="183" cy="40" r="2.1" fill="#f2fff0"/>
+          <path d="m193 54 6-2" stroke="#135c6c" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(300 39) scale(.48)" fill="#f2ae81" opacity=".9">
+          <path d="M0 20q23-25 49 0-26 25-49 0Zm43 0 19-13v26Z"/><circle cx="9" cy="18" r="2" fill="#174c5a"/>
+        </g>
+        <g fill="none" stroke="#a9efe2" stroke-width="1.5" opacity=".7">
+          <circle cx="333" cy="108" r="5"/><circle cx="342" cy="90" r="3"/><circle cx="336" cy="75" r="2"/>
+          <circle cx="93" cy="108" r="3"/><circle cx="86" cy="94" r="2"/><circle cx="374" cy="45" r="3.5"/>
+        </g>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow"><svg class="icon"><use href="#i-wave"/></svg> 手機控制台</p>
+        <h1 id="page-title">arduino水族箱</h1>
+        <p>餵食、釣魚與魚隻管理</p>
+      </div>
+    </section>
+    <section class="stats" aria-label="水族箱概況">
+      <div class="stat"><span class="stat-icon mint"><svg class="icon"><use href="#i-tank"/></svg></span><div><span class="stat-label">魚缸魚隻</span><strong><span id="tank-count">—</span><small> / 4</small></strong></div></div>
+      <div class="stat"><span class="stat-icon blue"><svg class="icon"><use href="#i-box"/></svg></span><div><span class="stat-label">收藏中</span><strong id="collection-count">—</strong></div></div>
+    </section>
+    <div class="controls-grid">
+      <section class="panel fishing-panel" id="fishing-panel" data-phase="idle" aria-labelledby="fishing-title">
+        <div class="panel-heading">
+          <span class="panel-icon mint"><svg class="icon"><use href="#i-hook"/></svg></span>
+          <div class="heading-copy"><h2 id="fishing-title">海域釣魚</h2></div>
+          <span id="phase-badge" class="phase-badge">待命</span>
+        </div>
+        <div class="region-picker">
+          <label for="fishing-region">海域</label>
+          <select id="fishing-region" disabled></select>
+        </div>
+        <button id="fish" class="primary" disabled><svg class="icon"><use href="#i-wave"/></svg>前往海域釣魚<svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button id="reel" class="primary" hidden disabled><svg class="icon"><use href="#i-hook"/></svg>收竿</button>
+        <div id="qte" class="qte-box" hidden>
+          <div class="qte-heading"><span id="qte-title">魚線張力</span><span class="qte-steps" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <p id="qte-info"></p>
+          <svg class="qte-visual" viewBox="0 0 320 152" aria-hidden="true">
+            <g data-visual="0">
+              <rect class="qte-target" id="wave-zone" y="15" height="122" rx="7"/>
+              <path id="wave-path" class="qte-line"/>
+              <circle id="wave-dot" r="8" class="qte-cursor"/>
+            </g>
+            <g data-visual="1">
+              <rect id="hold-zone-left" class="qte-target" y="33" height="86" rx="5"/>
+              <rect id="hold-zone-right" class="qte-target" y="33" height="86" rx="5"/>
+              <path class="qte-line" d="M32 76 H288"/>
+              <g id="jaw-left"><path class="qte-jaw" d="M24 38 H45 L61 55 V97 L45 114 H24 Z"/></g>
+              <g id="jaw-right"><path class="qte-jaw" d="M296 38 H275 L259 55 V97 L275 114 H296 Z"/></g>
+              <path class="qte-detail" d="M154 62 V90 M166 62 V90"/>
+            </g>
+            <g data-visual="2">
+              <circle class="qte-dial" cx="160" cy="76" r="57"/>
+              <path id="dial-zone" class="qte-arc"/>
+              <path class="qte-detail" d="M160 20 V28 M104 76 H112 M208 76 H216"/>
+              <g id="dial-needle"><path class="qte-needle" d="M160 76 L160 28"/><circle class="qte-cursor" cx="160" cy="76" r="6"/></g>
+            </g>
+            <g data-visual="3">
+              <path class="qte-detail" d="M40 76 H280"/>
+              <g class="tap-bubble"><circle cx="58" cy="76" r="24"/><path d="M46 68 Q49 60 58 60"/></g>
+              <g class="tap-bubble"><circle cx="126" cy="76" r="24"/><path d="M114 68 Q117 60 126 60"/></g>
+              <g class="tap-bubble"><circle cx="194" cy="76" r="24"/><path d="M182 68 Q185 60 194 60"/></g>
+              <g class="tap-bubble"><circle cx="262" cy="76" r="24"/><path d="M250 68 Q253 60 262 60"/></g>
+            </g>
+            <g data-visual="4">
+              <rect class="qte-dial" x="141" y="12" width="38" height="128" rx="12"/>
+              <rect id="meter-zone" class="qte-target" x="143" width="34" rx="4"/>
+              <path class="qte-detail" d="M124 24 H136 M124 48 H136 M124 76 H136 M124 104 H136 M124 128 H136 M184 24 H196 M184 48 H196 M184 76 H196 M184 104 H196 M184 128 H196"/>
+              <path id="meter-needle" class="qte-cursor" d="M132 76 L140 70 V82 Z M188 76 L180 70 V82 Z"/>
+            </g>
+          </svg>
+          <button id="pull" class="primary" disabled><svg class="icon"><use id="pull-icon" href="#i-hook"/></svg><span id="pull-label">拉緊魚線</span></button>
+        </div>
+      </section>
+      <section class="panel feed-panel" aria-labelledby="feed-title">
+        <div class="panel-heading">
+          <span class="panel-icon coral"><svg class="icon"><use href="#i-feed"/></svg></span>
+          <div class="heading-copy"><h2 id="feed-title">餵食飼料</h2></div>
+        </div>
+        <button id="feed" class="secondary" disabled><svg class="icon"><use href="#i-feed"/></svg><span id="feed-label">餵食一次</span></button>
+      </section>
+      <section class="panel collection-panel" aria-labelledby="collection-title">
+        <div class="panel-heading">
+          <span class="panel-icon blue"><svg class="icon"><use href="#i-fish"/></svg></span>
+          <div class="heading-copy"><p class="kicker">FISH COLLECTION</p><h2 id="collection-title">魚的管理</h2></div>
+        </div>
+        <p class="description">魚缸最多容納 4 條魚。收藏中的魚可以在有空位時放入魚缸。</p>
+        <ul id="fish-list"></ul>
+        <div id="empty-fish" class="empty-state" hidden>
+          <span class="empty-icon"><svg class="icon"><use href="#i-fish"/></svg></span>
+          <strong>目前沒有魚隻</strong>
+          <button id="empty-fish-action" class="text-button"><svg class="icon"><use href="#i-arrow"/></svg>前往釣魚</button>
+        </div>
+      </section>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <footer><svg class="icon"><use href="#i-wave"/></svg> ARDUINO AQUARIUM <span>·</span> UNO Q
+      <span>·</span><span id="frame-stats">螢幕更新 —</span></footer>
+  </main>
+  <script src="/fish-catalog.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

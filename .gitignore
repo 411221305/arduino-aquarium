@@ -1,0 +1,33 @@
+# Generated archives and build output
+*.zip
+build/
+dist/
+*.elf
+*.bin
+*.hex
+*.map
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+
+# Board and workstation state
+vendor/
+fish-state.json
+fish-state.json.tmp
+last-url.txt
+*.log
+*.pid
+*.lock
+crontab-before-install.txt
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,5 @@
+name: Smart Aquarium
+icon: 🐠
+description: 手機控制水族箱螢幕與模擬餵食
+bricks:
+  - arduino:web_ui
